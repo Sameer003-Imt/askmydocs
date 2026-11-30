@@ -1,0 +1,6 @@
+psycopg[binary]
+pgvector
+numpy
+pypdf
+httpx
+pytest
