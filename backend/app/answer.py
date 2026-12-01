@@ -22,9 +22,14 @@ def build_messages(question: str, sources: list[dict]) -> list[dict]:
     ]
 
 
-def answer(question: str, k: int = 4, document_ids: list[int] | None = None) -> dict:
+def retrieve(question: str, k: int = 4, document_ids: list[int] | None = None) -> list[dict]:
+    """Find the chunks most relevant to the question."""
     with connect() as conn:
-        sources = search(conn, question, k, document_ids)
+        return search(conn, question, k, document_ids)
+
+
+def answer(question: str, k: int = 4, document_ids: list[int] | None = None) -> dict:
+    sources = retrieve(question, k, document_ids)
     if not sources:
         return {"answer": "There are no documents to search yet.", "sources": []}
     reply = chat(build_messages(question, sources))

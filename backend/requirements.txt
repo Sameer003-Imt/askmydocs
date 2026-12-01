@@ -4,3 +4,6 @@ numpy
 pypdf
 httpx
 pytest
+fastapi
+uvicorn
+python-multipart
