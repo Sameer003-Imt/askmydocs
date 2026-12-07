@@ -1,4 +1,5 @@
 import json
+from _collections_abc import Iterator
 from . import config
 import httpx
 from . import config
