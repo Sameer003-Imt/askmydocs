@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, serif;
+
+  --color-ink: #1b2333;
+  --color-muted: #5b6578;
+  --color-paper: #eef1f5;
+  --color-panel: #ffffff;
+  --color-line: #d9dee7;
+  --color-accent: #2f4bd8;
+  --color-danger: #b42318;
+
+  --color-hl-1: #ffe066;
+  --color-hl-2: #8ce5c3;
+  --color-hl-3: #ffb3c7;
+  --color-hl-4: #9cc9ff;
+  --color-hl-ink: #1b2333;
+}
+
+.dark {
+  --color-ink: #e6e9f0;
+  --color-muted: #98a2b5;
+  --color-paper: #141923;
+  --color-panel: #1c2230;
+  --color-line: #2c3445;
+  --color-accent: #8ea2ff;
+  --color-danger: #ff8a80;
+
+  --color-hl-1: #e8c94f;
+  --color-hl-2: #6fcaa8;
+  --color-hl-3: #e996ac;
+  --color-hl-4: #7fb0e6;
+}
+
+body{
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible{
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  --animate-indeterminate: :indeterminate 1.2s ease-in-out infinite;
+  @keyframes indeterminate{
+    0% { transform: translateX(-100%);}
+    100% { transform: translateX(250%);}
+  }
+}
