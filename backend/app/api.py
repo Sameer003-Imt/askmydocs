@@ -31,13 +31,13 @@ def health():
 def list_documents():
     with connect() as conn:
         rows = conn.execute(
-            "SELECT d.id, d.name, d.uploaded_at, COUNT(c.id), COALESCE(MAX(c.page),0)"
-            "FROM documents d LEFT JOIN chunks c ON c.document_id = d.id"
+            "SELECT d.id, d.name, d.uploaded_at, COUNT(c.id), COALESCE(MAX(c.page), 0) "
+            "FROM documents d LEFT JOIN chunks c ON c.document_id = d.id "
             "GROUP BY d.id ORDER BY d.uploaded_at DESC"
-        ).fetchal()
+        ).fetchall()
     return [
-        {"id":i,"name":n,"uploaded_at":u.isformat(),"chunks":c,"pages":p}
-        for i,n,u,c,p in rows
+        {"id": i, "name": n, "uploaded_at": u.isoformat(), "chunks": c, "pages": p}
+        for i, n, u, c, p in rows
     ]
 
 @app.post("/api/documents",status_code=201)

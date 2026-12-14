@@ -1,11 +1,14 @@
-import UploadZone from './UploadZone'
 import { useCallback, useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import Sidebar from './sidebar'
+import Chat from './Chat'
+import Sidebar from './Sidebar'
+import UploadZone from './UploadZone'
 import { deleteDocument, listDocuments } from './api'
 import { useTheme } from './useTheme'
 import type { DocumentInfo } from './types'
+
 const SERVER_ERROR = "Can't reach the server. Start the backend with docker compose up -d, then reload."
+
 export default function App() {
   const { theme, toggle } = useTheme()
   const [documents, setDocuments] = useState<DocumentInfo[]>([])
@@ -37,7 +40,6 @@ export default function App() {
       cancelled = true
     }
   }, [])
-    
 
   const toggleSelected = (id: number) => {
     setSelected((prev) => {
@@ -72,8 +74,8 @@ export default function App() {
         onToggle={toggleSelected}
         onDelete={handleDelete}
       >
-        <UploadZone onUploaded={refresh}/>
-      </Sidebar>  
+        <UploadZone onUploaded={refresh} />
+      </Sidebar>
 
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-end px-6 py-4">
@@ -93,16 +95,7 @@ export default function App() {
           </p>
         )}
 
-        <div className="flex flex-1 flex-col justify-center px-12 pb-24">
-          <div className="max-w-xl">
-            <h2 className="font-serif text-5xl leading-tight tracking-tight">
-              Ask anything about your documents.
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              Every answer shows the passages it used, highlighted, with page numbers, so you can check it yourself.
-            </p>
-          </div>
-        </div>
+        <Chat documentIds={[...selected]} documentCount={documents.length} />
       </main>
     </div>
   )

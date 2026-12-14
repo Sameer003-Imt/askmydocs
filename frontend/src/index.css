@@ -18,6 +18,12 @@
   --color-hl-3: #ffb3c7;
   --color-hl-4: #9cc9ff;
   --color-hl-ink: #1b2333;
+
+  --animate-slide-in: slide-in 180ms ease-out;
+  @keyframes slide-in {
+    from {transform: translateX(16px); opacity: 0; }
+    to {transform: none; opacity: 1;}
+  }
 }
 
 .dark {
@@ -55,5 +61,10 @@ body{
   @keyframes indeterminate{
     0% { transform: translateX(-100%);}
     100% { transform: translateX(250%);}
+  }
+  --animate-indeterminate: slide-in 180ms ease-out;
+  @keyframes slide-in {
+    from {transform: translateX(16px); opacity: 0;}
+    to {transform: none; opacity: 1;}
   }
 }
