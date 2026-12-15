@@ -49,6 +49,13 @@ services:
         condition: service_healthy
       ollama-pull:
         condition: service_completed_successfully
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
 
 volumes:
   db-data:

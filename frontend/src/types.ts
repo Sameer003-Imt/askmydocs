@@ -19,8 +19,9 @@ export interface UploadResult{
     chunks: number
 }
 
-export type StreamEvent = 
-    | {type: 'sources'; sources: Source[]}
-    | {type: 'token'; text: string}
-    | {type: 'error'; sources: string}
-    | {type: 'done'}
+export type StreamEvent =
+  | { type: 'sources'; sources: Source[] }
+  | { type: 'token'; text: string }
+  | { type: 'error'; message: string }
+  | { type: 'done' }
+  
